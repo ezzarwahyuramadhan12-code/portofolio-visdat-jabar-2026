@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Visualisasi Data – Ekonomi Jawa Barat (2022–2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --dark: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 52px 24px 44px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.2; }
+    header p.lead { margin: 0 0 22px; max-width: 780px; color: #cbd5e1; font-size: 1.05rem; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: 14px; color: #e2e8f0;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 16px; margin-top: 18px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 14px; text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #14b8a6; color: #042f2e; }
+    .btn-secondary { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+    }
+    nav .inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+      display: flex; gap: 18px; overflow-x: auto; white-space: nowrap;
+      font-size: 14px;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--teal); }
+
+    main { padding: 36px 0 64px; }
+    section { margin-bottom: 42px; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--teal);
+      display: inline-block;
+    }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi.amber { border-left-color: var(--amber); }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.03em; }
+    .kpi .value { font-size: 1.65rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+    .kpi .sub { font-size: 13px; color: var(--teal); font-weight: 600; }
+    .kpi.amber .sub { color: #b45309; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+
+    .viz-frame {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      display: block;
+    }
+    .viz-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .viz-link { font-size: 13px; color: var(--teal); font-weight: 600; text-decoration: none; }
+    .viz-link:hover { text-decoration: underline; }
+    .callout {
+      background: #f0fdfa;
+      border-left: 4px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 14.5px;
+    }
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: var(--amber);
+    }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Tugas 7 • Proyek Akhir Visualisasi Data 2026 • Bidang Ekonomi</div>
+      <h1>Analisis Kesenjangan Ekonomi, Ketenagakerjaan, dan Kesejahteraan Kabupaten/Kota di Jawa Barat (2022–2026)</h1>
+      <p class="lead">
+        Portofolio visualisasi data berbasis web untuk memetakan tren pengangguran terbuka, kemiskinan, pembangunan manusia, dan biaya hidup di 27 kabupaten/kota Provinsi Jawa Barat menggunakan data resmi Badan Pusat Statistik (BPS).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="URL_STREAMLIT_APP" target="_blank" rel="noopener">🚀 Buka Dashboard & Data Storytelling (Streamlit)</a>
+        <a class="btn btn-secondary" href="URL_GITHUB_REPO" target="_blank" rel="noopener">💻 Repository GitHub</a>
+        <a class="btn btn-secondary" href="URL_COLAB_NOTEBOOK" target="_blank" rel="noopener">📓 Notebook Google Colab</a>
+      </div>
+      <div class="meta-bar">
+        <span><strong>Nama:</strong> [ISI NAMA LENGKAP]</span>
+        <span><strong>NIM:</strong> [ISI NIM]</span>
+        <span><strong>Program Studi:</strong> S1 Sains Data</span>
+        <span><strong>Sumber Data:</strong> BPS Provinsi Jawa Barat (2022–2026)</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="inner">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#tahap1">1. Topik & Masalah</a>
+      <a href="#tahap2">2. Dataset & Preprocessing</a>
+      <a href="#tahap3">3. Visualisasi Interaktif</a>
+      <a href="#streamlit">4. Dashboard & Storytelling</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- KPI Snapshot Jawa Barat 2026 -->
+    <section id="ringkasan">
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="label">TPT Jawa Barat (2026)</div>
+          <div class="value">6,67%</div>
+          <div class="sub">▼ Turun 1,64 pp dari 8,31% (2022)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Kemiskinan Jabar (2026)</div>
+          <div class="value">6,54%</div>
+          <div class="sub">▼ Turun 1,52 pp dari 8,06% (2022)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">IPM Jawa Barat (2026)</div>
+          <div class="value">76,62</div>
+          <div class="sub">▲ Naik 2,99 poin dari 73,63 (2022)</div>
+        </div>
+        <div class="kpi amber">
+          <div class="label">Garis Kemiskinan (2026)</div>
+          <div class="value">Rp609.790</div>
+          <div class="sub">▲ Naik 34,7% dari Rp452.580 (2022)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 1 -->
+    <section id="tahap1">
+      <h2>1. Topik, Permasalahan, dan Tujuan Analisis</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Latar Belakang & Alasan Pemilihan Dataset</h3>
+          <p>
+            Jawa Barat merupakan provinsi dengan kontribusi ekonomi besar di Pulau Jawa, namun menyimpan kesenjangan nyata antara wilayah <strong>Kota/kawasan industri</strong> dan <strong>Kabupaten agraris/pedesaan</strong>. Di satu sisi, pengangguran terbuka di pusat industri seperti Bekasi dan Kota Cimahi masih tinggi; di sisi lain, tingkat kemiskinan tinggi dan IPM lebih rendah terkonsentrasi di sejumlah kabupaten.
+          </p>
+          <p>
+            Dataset resmi <strong>BPS Provinsi Jawa Barat</strong> dipilih karena kredibel, terbuka untuk publik, bebas data pribadi, terstandar untuk seluruh 27 kabupaten/kota, serta telah diperbarui hingga tahun <strong>2026</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Rumusan Masalah</h3>
+          <ul>
+            <li>Bagaimana tren dan disparitas TPT, kemiskinan, IPM, dan Garis Kemiskinan di 27 kabupaten/kota Jawa Barat selama 2022–2026?</li>
+            <li>Bagaimana keterkaitan antara IPM, Garis Kemiskinan, TPT, dan tingkat kemiskinan antarwilayah Kota dan Kabupaten?</li>
+            <li>Wilayah mana saja yang mencatat perbaikan tercepat maupun yang memerlukan prioritas intervensi kebijakan?</li>
+          </ul>
+          <h3 style="margin-top:16px;">Tujuan Analisis & Target Audiens</h3>
+          <p style="margin-bottom:0;">
+            Menyediakan portofolio visualisasi interaktif, <em>dashboard</em> pemantauan, dan <em>data storytelling</em> berbasis web bagi <strong>pembuat kebijakan daerah (Pemprov Jabar, Bappeda, Disnaker)</strong>, <strong>peneliti/akademisi</strong>, serta <strong>masyarakat umum</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 2 -->
+    <section id="tahap2">
+      <h2>2. Persiapan dan Pemahaman Dataset</h2>
+      <div class="card">
+        <p>
+          <strong>Cakupan & Unit Observasi:</strong> 27 kabupaten/kota (18 Kabupaten dan 9 Kota) di Provinsi Jawa Barat selama periode <strong>2022–2026</strong>. Total data bersih: <strong>135 observasi dan 8 variabel</strong> (di luar 5 baris <em>benchmark</em> agregat Provinsi Jawa Barat yang disimpan terpisah di <code>benchmark_jabar.csv</code>).
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Variabel</th>
+              <th>Keterangan</th>
+              <th>Satuan / Tipe</th>
+              <th>Sumber Resmi (BPS Jabar)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>wilayah</code></td><td>Nama kabupaten/kota (27 wilayah)</td><td>Teks (kategorikal)</td><td>Standarisasi nama ID/EN</td></tr>
+            <tr><td><code>tipe_wilayah</code></td><td>Klasifikasi administratif (Kabupaten / Kota)</td><td>Kategorikal (variabel turunan)</td><td>Hasil derivasi</td></tr>
+            <tr><td><code>tahun</code></td><td>Tahun pengamatan (2022–2026)</td><td>Numerik diskrit</td><td>BPS Jawa Barat</td></tr>
+            <tr><td><code>tpt_persen</code></td><td>Tingkat Pengangguran Terbuka (Sakernas)</td><td>Persen (%)</td><td><a href="https://jabar.bps.go.id/id/statistics-table/2/NzMjMg==/tingkat-pengangguran-terbuka-kabupaten-kota.html" target="_blank" rel="noopener">Tabel TPT BPS</a></td></tr>
+            <tr><td><code>kemiskinan_persen</code></td><td>Persentase Penduduk Miskin (Susenas Maret)</td><td>Persen (%)</td><td><a href="https://jabar.bps.go.id/id/statistics-table/2/OTE5IzI=/persentase-penduduk-miskin-menurut-kabupaten-kota-di-jawa-barat.html" target="_blank" rel="noopener">Tabel Kemiskinan BPS</a></td></tr>
+            <tr><td><code>ipm</code></td><td>Indeks Pembangunan Manusia (UHH LF SP2020)</td><td>Poin (0–100)</td><td><a href="https://jabar.bps.go.id/en/statistics-table/2/OTE4IzI=/indeks-pembangunan-manusia-ipm-menurut-kabupaten-kota-umur-harapan-hidup-uhh-hasil-lf-sp2020.html" target="_blank" rel="noopener">Tabel IPM BPS</a></td></tr>
+            <tr><td><code>garis_kemiskinan_rp</code></td><td>Garis Kemiskinan (Rupiah/kapita/bulan)</td><td>Rupiah (integer)</td><td><a href="https://jabar.bps.go.id/id/statistics-table/2/NDExIzI=/garis-kemiskinan-menurut-kab-kota.html" target="_blank" rel="noopener">Tabel GK BPS</a></td></tr>
+            <tr><td><code>kategori_ipm</code></td><td>Kategori capaian IPM BPS (Sedang/Tinggi/Sangat Tinggi)</td><td>Kategorikal (variabel turunan)</td><td>Klasifikasi standar BPS</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2" style="margin-top:16px;">
+          <div>
+            <h3>Ringkasan Preprocessing</h3>
+            <ul>
+              <li>Menghapus 3 baris <em>header</em> metadata BPS di masing-masing 20 file CSV tahunan.</li>
+              <li>Mengabaikan file duplikat pada dataset IPM 2024 agar tidak terjadi penggandaan baris.</li>
+              <li>Menyeragamkan penamaan wilayah berbahasa Inggris pada file IPM (mis. <em>Banjar City</em> → <em>Kota Banjar</em>, <em>Jawa Barat Province</em> → <em>Provinsi Jawa Barat</em>).</li>
+              <li>Memisahkan baris agregat Provinsi Jawa Barat ke <code>benchmark_jabar.csv</code> agar tidak mendistorsi rata-rata kabupaten/kota.</li>
+              <li>Validasi hasil penggabungan: <strong>0 missing value</strong> dan <strong>0 duplikat</strong> pada 135 baris akhir.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Keterbatasan Data</h3>
+            <ul>
+              <li>Data bersifat agregat tahunan kabupaten/kota sehingga tidak menggambarkan variasi mikro antarkecamatan atau kelompok usia/pendidikan.</li>
+              <li>Korelasi antarvariabel hanya menunjukkan pola asosiasi statistik, bukan pembuktian sebab-akibat langsung.</li>
+              <li>Indikator pendukung seperti PDRB sektoral, UMK, dan proporsi pekerja informal belum terintegrasi dalam versi Tugas 7 ini (menjadi rencana pengembangan UAS).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 3 -->
+    <section id="tahap3">
+      <h2>3. Visualisasi Interaktif (Plotly)</h2>
+
+      <div class="card">
+        <div class="viz-header">
+          <h3>Visualisasi 1 — Tren Indikator Ekonomi & Kesejahteraan Jawa Barat (2022–2026)</h3>
+          <a class="viz-link" href="viz/viz1.html" target="_blank" rel="noopener">Buka layar penuh ↗</a>
+        </div>
+        <iframe class="viz-frame" src="viz/viz1.html" height="555" title="Visualisasi 1 Tren Indikator"></iframe>
+        <div class="callout">
+          <strong>Interpretasi:</strong> Antara 2022–2026, rata-rata <strong>TPT</strong> dan <strong>kemiskinan</strong> menurun di kelompok Kota maupun Kabupaten, sementara <strong>IPM</strong> naik stabil (rata-rata Kota sudah menembus kategori <em>Sangat Tinggi</em> di atas 80). Sebaliknya, <strong>Garis Kemiskinan</strong> meningkat tajam di seluruh kelompok wilayah—naik 34,7% di tingkat provinsi—menandakan kenaikan biaya hidup minimum yang cepat. <em>(Elemen interaksi: dropdown indikator, range slider tahun, hover unified, dan klik legenda.)</em>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="viz-header">
+          <h3>Visualisasi 2 — Hubungan IPM vs Kemiskinan & Ukuran TPT (Animasi 2022–2026)</h3>
+          <a class="viz-link" href="viz/viz2.html" target="_blank" rel="noopener">Buka layar penuh ↗</a>
+        </div>
+        <iframe class="viz-frame" src="viz/viz2.html" height="575" title="Visualisasi 2 Bubble Chart"></iframe>
+        <div class="callout">
+          <strong>Interpretasi:</strong> Terlihat pola negatif kuat antara <strong>IPM dan kemiskinan</strong> (<code>r = -0,785</code>): seluruh wilayah <strong>Kota</strong> (oranye) mengelompok di kuadran kanan-bawah (IPM tinggi, kemiskinan rendah), sedangkan sebagian besar <strong>Kabupaten</strong> (hijau) berada di sisi kiri/atas. Ukuran gelembung menunjukkan paradoks menarik: wilayah ber-TPT terbesar (Bekasi dan Kota Cimahi) justru berada pada area kemiskinan rendah. <em>(Elemen interaksi: tombol Play/Jeda animasi, slider tahun, filter tipe wilayah, dan hover detail.)</em>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="viz-header">
+          <h3>Visualisasi 3 — Peringkat 27 Kabupaten/Kota vs Benchmark Provinsi Jawa Barat</h3>
+          <a class="viz-link" href="viz/viz3.html" target="_blank" rel="noopener">Buka layar penuh ↗</a>
+        </div>
+        <iframe class="viz-frame" src="viz/viz3.html" height="755" title="Visualisasi 3 Peringkat Daerah"></iframe>
+        <div class="callout">
+          <strong>Interpretasi:</strong> Grafik peringkat memperjelas kesenjangan antarwilayah terhadap garis putus-putus <em>benchmark</em> Jawa Barat. Pada 2026, TPT tertinggi berada di <strong>Bekasi (8,71%)</strong> dan <strong>Kota Cimahi (8,65%)</strong>, sedangkan kemiskinan tertinggi berada di <strong>Indramayu (10,65%)</strong>, <strong>Kuningan (10,07%)</strong>, dan <strong>Majalengka (9,70%)</strong>. Garis kemiskinan tertinggi tercatat di <strong>Kota Depok (Rp983.666)</strong> dan <strong>Kota Bekasi (Rp964.622)</strong>. <em>(Elemen interaksi: dropdown indikator, dropdown tahun, dan hover tooltip.)</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 4 & 5 -->
+    <section id="streamlit">
+      <h2>4. Dashboard Interaktif & Data Storytelling (Streamlit)</h2>
+      <div class="card">
+        <p>
+          Seluruh eksplorasi dinamis (<strong>Dashboard Interaktif</strong>) dan narasi berbasis data (<strong>Data Storytelling</strong>) digabungkan dalam <strong>satu aplikasi Streamlit</strong> yang dilengkapi:
+        </p>
+        <ul>
+          <li><strong>Dashboard Interaktif:</strong> 4 KPI dinamis, 3 visualisasi Plotly, dan filter global di sidebar (rentang tahun, tipe wilayah, indikator utama, dan pilih wilayah tertentu) yang memengaruhi seluruh KPI serta grafik secara bersamaan.</li>
+          <li><strong>Data Storytelling:</strong> 3 <em>insight</em> utama didukung visualisasi beranotasi (<em>Paradoks Kota Industri</em>, <em>Pengaruh Kuat IPM terhadap Kemiskinan</em>, dan <em>Lonjakan Biaya Hidup 2022–2026</em>), kesimpulan, rekomendasi per klaster wilayah, serta keterbatasan interpretasi.</li>
+          <li><strong>Data & Metodologi:</strong> Tabel interaktif dataset bersih dengan tombol unduh CSV hasil filter.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Tautan Aplikasi:</strong> Ganti placeholder <code>URL_STREAMLIT_APP</code> pada tombol di atas dan di bawah setelah selesai deploy di <a href="https://share.streamlit.io" target="_blank" rel="noopener">Streamlit Community Cloud</a>.
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" style="background:#0f766e;color:#fff;" href="URL_STREAMLIT_APP" target="_blank" rel="noopener">🚀 Buka Aplikasi Streamlit</a>
+          <a class="btn btn-secondary" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;" href="data/dataset_clean.csv" download>⬇️ Unduh Dataset Bersih (CSV)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Portofolio Proyek Akhir Visualisasi Data 2026 • Program Studi S1 Sains Data • Data: BPS Provinsi Jawa Barat (2022–2026)
+  </footer>
+</body>
+</html>

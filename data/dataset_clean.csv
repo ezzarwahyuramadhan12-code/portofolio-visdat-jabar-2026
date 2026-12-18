@@ -1,0 +1,136 @@
+wilayah,tipe_wilayah,tahun,tpt_persen,kemiskinan_persen,ipm,garis_kemiskinan_rp,kategori_ipm
+Bandung,Kabupaten,2022,6.98,6.8,73.46,398884,Tinggi
+Bandung Barat,Kabupaten,2022,9.63,10.82,69.82,393956,Sedang
+Bekasi,Kabupaten,2022,10.31,5.01,75.6,579221,Tinggi
+Bogor,Kabupaten,2022,10.64,7.73,72.45,443787,Tinggi
+Ciamis,Kabupaten,2022,3.75,7.72,72.52,405294,Tinggi
+Cianjur,Kabupaten,2022,8.41,10.55,67.55,406829,Sedang
+Cirebon,Kabupaten,2022,8.11,12.01,70.92,416914,Tinggi
+Garut,Kabupaten,2022,7.6,10.42,68.51,335134,Sedang
+Indramayu,Kabupaten,2022,6.49,12.77,69.52,499805,Sedang
+Karawang,Kabupaten,2022,9.87,8.44,72.64,521158,Tinggi
+Kota Bandung,Kota,2022,9.55,4.25,82.75,545675,Sangat Tinggi
+Kota Banjar,Kota,2022,5.53,6.73,73.93,373510,Tinggi
+Kota Bekasi,Kota,2022,8.81,4.43,82.52,731392,Sangat Tinggi
+Kota Bogor,Kota,2022,10.78,7.1,77.68,608949,Tinggi
+Kota Cimahi,Kota,2022,10.77,5.11,79.01,549450,Tinggi
+Kota Cirebon,Kota,2022,8.42,9.82,76.89,485613,Tinggi
+Kota Depok,Kota,2022,7.82,2.53,82.02,744771,Sangat Tinggi
+Kota Sukabumi,Kota,2022,8.83,8.02,76.24,594118,Tinggi
+Kota Tasikmalaya,Kota,2022,6.62,12.72,74.84,498711,Tinggi
+Kuningan,Kabupaten,2022,9.81,12.76,70.44,371665,Tinggi
+Majalengka,Kabupaten,2022,4.16,11.94,70.18,483319,Tinggi
+Pangandaran,Kabupaten,2022,1.56,9.32,70.21,411174,Tinggi
+Purwakarta,Kabupaten,2022,8.75,8.7,72.89,403663,Tinggi
+Subang,Kabupaten,2022,7.77,9.75,70.54,372308,Tinggi
+Sukabumi,Kabupaten,2022,7.77,7.34,68.87,357636,Sedang
+Sumedang,Kabupaten,2022,7.72,10.14,73.53,371870,Tinggi
+Tasikmalaya,Kabupaten,2022,4.17,10.73,68.45,347917,Sedang
+Bandung,Kabupaten,2023,6.52,6.4,74.03,426069,Tinggi
+Bandung Barat,Kabupaten,2023,8.11,10.52,70.33,426355,Tinggi
+Bekasi,Kabupaten,2023,8.87,4.93,76.13,632811,Tinggi
+Bogor,Kabupaten,2023,8.47,7.27,73.02,482174,Tinggi
+Ciamis,Kabupaten,2023,3.52,7.42,73.12,442108,Tinggi
+Cianjur,Kabupaten,2023,7.71,10.22,68.18,437327,Sedang
+Cirebon,Kabupaten,2023,7.65,11.2,71.81,451853,Tinggi
+Garut,Kabupaten,2023,7.33,9.77,69.22,367681,Sedang
+Indramayu,Kabupaten,2023,6.46,12.13,70.19,532545,Tinggi
+Karawang,Kabupaten,2023,8.95,7.87,73.25,555889,Tinggi
+Kota Bandung,Kota,2023,8.83,3.96,83.29,591124,Sangat Tinggi
+Kota Banjar,Kota,2023,5.43,6.14,74.45,408710,Tinggi
+Kota Bekasi,Kota,2023,7.9,4.1,83.06,795965,Sangat Tinggi
+Kota Bogor,Kota,2023,9.39,6.67,78.36,661384,Tinggi
+Kota Cimahi,Kota,2023,10.52,4.66,79.69,590197,Tinggi
+Kota Cirebon,Kota,2023,7.66,9.16,77.45,520579,Tinggi
+Kota Depok,Kota,2023,6.97,2.38,82.53,804984,Sangat Tinggi
+Kota Sukabumi,Kota,2023,8.53,7.5,77.16,644276,Tinggi
+Kota Tasikmalaya,Kota,2023,6.55,11.53,75.47,537497,Tinggi
+Kuningan,Kabupaten,2023,9.49,12.12,70.99,402767,Tinggi
+Majalengka,Kabupaten,2023,4.12,11.21,70.76,520713,Tinggi
+Pangandaran,Kabupaten,2023,1.52,8.98,70.57,447242,Tinggi
+Purwakarta,Kabupaten,2023,7.72,8.46,73.43,434187,Tinggi
+Subang,Kabupaten,2023,7.65,9.52,71.42,404320,Tinggi
+Sukabumi,Kabupaten,2023,7.32,7.01,69.71,392705,Sedang
+Sumedang,Kabupaten,2023,6.94,9.36,74.02,396573,Tinggi
+Tasikmalaya,Kabupaten,2023,3.89,10.28,69.38,378958,Sedang
+Bandung,Kabupaten,2024,6.36,6.19,74.59,455636,Tinggi
+Bandung Barat,Kabupaten,2024,6.7,10.49,70.77,455325,Tinggi
+Bekasi,Kabupaten,2024,8.82,4.8,76.8,674924,Tinggi
+Bogor,Kabupaten,2024,7.34,7.05,73.63,513512,Tinggi
+Ciamis,Kabupaten,2024,3.37,7.39,73.64,467497,Tinggi
+Cianjur,Kabupaten,2024,5.99,10.14,68.89,466509,Sedang
+Cirebon,Kabupaten,2024,6.74,11.0,72.3,475046,Tinggi
+Garut,Kabupaten,2024,6.96,9.68,69.91,393464,Sedang
+Indramayu,Kabupaten,2024,6.25,11.93,70.72,560159,Tinggi
+Karawang,Kabupaten,2024,8.04,7.86,73.82,597345,Tinggi
+Kota Bandung,Kota,2024,7.4,3.87,83.75,614707,Sangat Tinggi
+Kota Banjar,Kota,2024,5.44,5.85,75.01,430590,Tinggi
+Kota Bekasi,Kota,2024,7.82,4.01,83.55,842927,Sangat Tinggi
+Kota Bogor,Kota,2024,8.13,6.53,79.03,699861,Tinggi
+Kota Cimahi,Kota,2024,8.97,4.39,80.3,612567,Sangat Tinggi
+Kota Cirebon,Kota,2024,6.29,9.02,78.09,545592,Tinggi
+Kota Depok,Kota,2024,6.27,2.34,83.05,843893,Sangat Tinggi
+Kota Sukabumi,Kota,2024,8.34,7.2,77.69,678258,Tinggi
+Kota Tasikmalaya,Kota,2024,6.49,11.1,76.03,565377,Tinggi
+Kuningan,Kabupaten,2024,7.78,11.88,71.56,420867,Tinggi
+Majalengka,Kabupaten,2024,4.01,10.82,71.37,547912,Tinggi
+Pangandaran,Kabupaten,2024,1.58,8.75,71.03,470068,Tinggi
+Purwakarta,Kabupaten,2024,7.34,8.41,73.99,467948,Tinggi
+Subang,Kabupaten,2024,6.73,9.49,72.05,434161,Tinggi
+Sukabumi,Kabupaten,2024,7.11,6.87,70.18,416751,Tinggi
+Sumedang,Kabupaten,2024,6.16,9.1,74.57,422714,Tinggi
+Tasikmalaya,Kabupaten,2024,3.74,10.23,69.98,400148,Sedang
+Bandung,Kabupaten,2025,6.68,6.04,75.58,468974,Tinggi
+Bandung Barat,Kabupaten,2025,6.6,9.87,71.65,471101,Tinggi
+Bekasi,Kabupaten,2025,8.78,4.36,77.8,698154,Tinggi
+Bogor,Kabupaten,2025,7.69,6.26,74.53,531412,Tinggi
+Ciamis,Kabupaten,2025,4.08,7.19,74.33,483644,Tinggi
+Cianjur,Kabupaten,2025,6.17,9.82,69.84,482562,Sedang
+Cirebon,Kabupaten,2025,6.42,10.23,73.27,491604,Tinggi
+Garut,Kabupaten,2025,6.54,9.39,70.67,407191,Tinggi
+Indramayu,Kabupaten,2025,6.47,11.02,71.58,578169,Tinggi
+Karawang,Kabupaten,2025,7.99,7.08,74.59,617901,Tinggi
+Kota Bandung,Kota,2025,7.22,3.78,84.66,644417,Sangat Tinggi
+Kota Banjar,Kota,2025,5.26,5.73,75.54,451277,Tinggi
+Kota Bekasi,Kota,2025,7.33,3.96,84.43,864601,Sangat Tinggi
+Kota Bogor,Kota,2025,7.95,5.89,79.75,730079,Tinggi
+Kota Cimahi,Kota,2025,8.75,4.2,80.85,642016,Sangat Tinggi
+Kota Cirebon,Kota,2025,6.41,8.66,78.99,571809,Tinggi
+Kota Depok,Kota,2025,6.52,2.31,84.04,884633,Sangat Tinggi
+Kota Sukabumi,Kota,2025,8.19,6.9,78.23,706415,Tinggi
+Kota Tasikmalaya,Kota,2025,6.43,10.84,76.59,591600,Tinggi
+Kuningan,Kabupaten,2025,7.59,10.74,72.31,435184,Tinggi
+Majalengka,Kabupaten,2025,3.62,10.31,72.37,566574,Tinggi
+Pangandaran,Kabupaten,2025,1.91,8.03,71.66,486285,Tinggi
+Purwakarta,Kabupaten,2025,7.54,7.87,74.97,483968,Tinggi
+Subang,Kabupaten,2025,6.8,9.23,73.0,449186,Tinggi
+Sukabumi,Kabupaten,2025,7.23,6.41,71.13,431785,Tinggi
+Sumedang,Kabupaten,2025,6.08,8.81,75.5,436490,Tinggi
+Tasikmalaya,Kabupaten,2025,3.69,10.15,70.76,413178,Tinggi
+Bandung,Kabupaten,2026,6.53,5.67,76.55,514954,Tinggi
+Bandung Barat,Kabupaten,2026,6.45,9.18,72.64,515058,Tinggi
+Bekasi,Kabupaten,2026,8.71,4.12,78.62,772954,Tinggi
+Bogor,Kabupaten,2026,7.6,5.77,75.37,583784,Tinggi
+Ciamis,Kabupaten,2026,3.95,7.02,75.0,535745,Tinggi
+Cianjur,Kabupaten,2026,6.0,9.12,70.64,530301,Tinggi
+Cirebon,Kabupaten,2026,6.28,9.22,73.88,544234,Tinggi
+Garut,Kabupaten,2026,6.35,8.77,71.57,445664,Tinggi
+Indramayu,Kabupaten,2026,6.38,10.65,72.11,640341,Tinggi
+Karawang,Kabupaten,2026,7.88,6.79,75.43,676323,Tinggi
+Kota Bandung,Kota,2026,7.16,3.67,85.44,727401,Sangat Tinggi
+Kota Banjar,Kota,2026,5.13,5.43,76.25,503988,Tinggi
+Kota Bekasi,Kota,2026,7.12,3.77,84.95,964622,Sangat Tinggi
+Kota Bogor,Kota,2026,7.9,5.41,80.44,818265,Sangat Tinggi
+Kota Cimahi,Kota,2026,8.65,4.1,81.53,721927,Sangat Tinggi
+Kota Cirebon,Kota,2026,6.2,7.79,79.74,665064,Tinggi
+Kota Depok,Kota,2026,6.48,2.01,84.87,983666,Sangat Tinggi
+Kota Sukabumi,Kota,2026,8.02,6.78,78.76,807279,Tinggi
+Kota Tasikmalaya,Kota,2026,6.29,9.34,77.35,653166,Tinggi
+Kuningan,Kabupaten,2026,7.56,10.07,73.27,480233,Tinggi
+Majalengka,Kabupaten,2026,3.57,9.7,73.3,627786,Tinggi
+Pangandaran,Kabupaten,2026,1.76,7.76,72.38,538347,Tinggi
+Purwakarta,Kabupaten,2026,7.47,7.51,75.56,530074,Tinggi
+Subang,Kabupaten,2026,6.77,8.7,73.97,506073,Tinggi
+Sukabumi,Kabupaten,2026,7.11,5.8,71.72,477140,Tinggi
+Sumedang,Kabupaten,2026,6.05,8.16,76.21,478450,Tinggi
+Tasikmalaya,Kabupaten,2026,3.67,9.26,71.68,454088,Tinggi

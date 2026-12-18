@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualisasi 1 – Tren Indikator Ekonomi Jawa Barat (2022–2026)</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #ffffff; color: #0f172a; }
+    .wrap { padding: 10px 14px 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; color: #334155; }
+    select, button { font: inherit; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #0f172a; cursor: pointer; }
+    button.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    #chart { width: 100%; height: 480px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    
+<div class="toolbar">
+  <label for="metric"><b>Pilih Indikator:</b></label>
+  <select id="metric">
+    <option value="tpt_persen">Tingkat Pengangguran Terbuka (%)</option>
+    <option value="kemiskinan_persen">Persentase Penduduk Miskin (%)</option>
+    <option value="ipm">Indeks Pembangunan Manusia (Poin)</option>
+    <option value="garis_kemiskinan_rp">Garis Kemiskinan (Rp/kapita/bulan)</option>
+  </select>
+  <span style="margin-left:auto;font-size:12px;color:#64748b;">Klik legenda untuk tampil/sembunyikan seri • Geser slider tahun di bawah</span>
+</div>
+<div id="chart"></div>
+<script>
+const avgData = [{"tahun": 2022, "tipe_wilayah": "Kabupaten", "tpt_persen": 7.42, "kemiskinan_persen": 9.61, "ipm": 71.01, "garis_kemiskinan_rp": 417807.44}, {"tahun": 2022, "tipe_wilayah": "Kota", "tpt_persen": 8.57, "kemiskinan_persen": 6.75, "ipm": 78.43, "garis_kemiskinan_rp": 570243.22}, {"tahun": 2023, "tipe_wilayah": "Kabupaten", "tpt_persen": 6.79, "kemiskinan_persen": 9.15, "ipm": 71.64, "garis_kemiskinan_rp": 451793.17}, {"tahun": 2023, "tipe_wilayah": "Kota", "tpt_persen": 7.98, "kemiskinan_persen": 6.23, "ipm": 79.05, "garis_kemiskinan_rp": 617190.67}, {"tahun": 2024, "tipe_wilayah": "Kabupaten", "tpt_persen": 6.17, "kemiskinan_persen": 9.0, "ipm": 72.21, "garis_kemiskinan_rp": 479999.22}, {"tahun": 2024, "tipe_wilayah": "Kota", "tpt_persen": 7.24, "kemiskinan_persen": 6.03, "ipm": 79.61, "garis_kemiskinan_rp": 648196.89}, {"tahun": 2025, "tipe_wilayah": "Kabupaten", "tpt_persen": 6.22, "kemiskinan_persen": 8.49, "ipm": 73.09, "garis_kemiskinan_rp": 496297.89}, {"tahun": 2025, "tipe_wilayah": "Kota", "tpt_persen": 7.12, "kemiskinan_persen": 5.81, "ipm": 80.34, "garis_kemiskinan_rp": 676316.33}, {"tahun": 2026, "tipe_wilayah": "Kabupaten", "tpt_persen": 6.12, "kemiskinan_persen": 7.96, "ipm": 73.88, "garis_kemiskinan_rp": 547308.28}, {"tahun": 2026, "tipe_wilayah": "Kota", "tpt_persen": 6.99, "kemiskinan_persen": 5.37, "ipm": 81.04, "garis_kemiskinan_rp": 760597.56}];
+const benchData = [{"wilayah": "Provinsi Jawa Barat", "tahun": 2022, "tpt_persen": 8.31, "kemiskinan_persen": 8.06, "ipm": 73.63, "garis_kemiskinan_rp": 452580}, {"wilayah": "Provinsi Jawa Barat", "tahun": 2023, "tpt_persen": 7.44, "kemiskinan_persen": 7.62, "ipm": 74.24, "garis_kemiskinan_rp": 495229}, {"wilayah": "Provinsi Jawa Barat", "tahun": 2024, "tpt_persen": 6.75, "kemiskinan_persen": 7.46, "ipm": 74.92, "garis_kemiskinan_rp": 524052}, {"wilayah": "Provinsi Jawa Barat", "tahun": 2025, "tpt_persen": 6.77, "kemiskinan_persen": 7.02, "ipm": 75.9, "garis_kemiskinan_rp": 547752}, {"wilayah": "Provinsi Jawa Barat", "tahun": 2026, "tpt_persen": 6.67, "kemiskinan_persen": 6.54, "ipm": 76.62, "garis_kemiskinan_rp": 609790}];
+const labels = {
+  tpt_persen: "Tingkat Pengangguran Terbuka (%)",
+  kemiskinan_persen: "Persentase Penduduk Miskin (%)",
+  ipm: "Indeks Pembangunan Manusia (Poin)",
+  garis_kemiskinan_rp: "Garis Kemiskinan (Rp/kapita/bulan)"
+};
+function render(col) {
+  const kota = avgData.filter(d => d.tipe_wilayah === "Kota");
+  const kab = avgData.filter(d => d.tipe_wilayah === "Kabupaten");
+  const isRp = col === "garis_kemiskinan_rp";
+  const fmt = isRp ? ",.0f" : ".2f";
+  const prefix = isRp ? "Rp" : "";
+  const traces = [
+    {
+      x: benchData.map(d => d.tahun),
+      y: benchData.map(d => d[col]),
+      mode: "lines+markers",
+      name: "Provinsi Jawa Barat (Benchmark)",
+      line: { color: "#1e293b", width: 3, dash: "dash" },
+      marker: { size: 8 },
+      hovertemplate: "<b>Provinsi Jawa Barat</b><br>Tahun: %{x}<br>" + labels[col] + ": " + prefix + "%{y:" + fmt + "}<extra></extra>"
+    },
+    {
+      x: kota.map(d => d.tahun),
+      y: kota.map(d => d[col]),
+      mode: "lines+markers",
+      name: "Rata-rata Kota (9 wilayah)",
+      line: { color: "#d97706", width: 3 },
+      marker: { size: 8 },
+      hovertemplate: "<b>Rata-rata Kota</b><br>Tahun: %{x}<br>" + labels[col] + ": " + prefix + "%{y:" + fmt + "}<extra></extra>"
+    },
+    {
+      x: kab.map(d => d.tahun),
+      y: kab.map(d => d[col]),
+      mode: "lines+markers",
+      name: "Rata-rata Kabupaten (18 wilayah)",
+      line: { color: "#0f766e", width: 3 },
+      marker: { size: 8 },
+      hovertemplate: "<b>Rata-rata Kabupaten</b><br>Tahun: %{x}<br>" + labels[col] + ": " + prefix + "%{y:" + fmt + "}<extra></extra>"
+    }
+  ];
+  Plotly.newPlot("chart", traces, {
+    title: { text: "Tren " + labels[col] + " di Jawa Barat (2022–2026)", x: 0.02, font: { size: 16 } },
+    xaxis: { title: "Tahun", dtick: 1, rangeslider: { visible: true }, gridcolor: "#e2e8f0" },
+    yaxis: { title: labels[col], gridcolor: "#e2e8f0" },
+    legend: { orientation: "h", y: 1.06, x: 0.01 },
+    margin: { l: 70, r: 25, t: 75, b: 55 },
+    hovermode: "x unified",
+    template: "plotly_white"
+  }, { responsive: true });
+}
+document.getElementById("metric").addEventListener("change", e => render(e.target.value));
+render("tpt_persen");
+</script>
+
+  </div>
+</body>
+</html>
